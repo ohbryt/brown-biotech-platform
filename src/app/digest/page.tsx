@@ -28,7 +28,7 @@ const sampleDigests = [
       { label: "View AI drug discovery service", href: "/services/ai-drug-discovery" },
       { label: "View research intelligence service", href: "/services/research-intelligence" }
     ]
-  }
+  },
 {
     id: 178,
     date: "2026-12-08",
