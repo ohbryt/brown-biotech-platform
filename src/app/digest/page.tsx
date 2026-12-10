@@ -28,7 +28,7 @@ const sampleDigests = [
       { label: "View AI drug discovery service", href: "/services/ai-drug-discovery" },
       { label: "View multiomics service", href: "/multiomics" }
     ]
-  }
+  },
 {
     id: 180,
     date: "2026-12-10",
@@ -60,7 +60,7 @@ const sampleDigests = [
       { label: "View AI drug discovery service", href: "/services/ai-drug-discovery" },
       { label: "View multiomics service", href: "/multiomics" }
     ]
-  }
+  },
 {
     id: 179,
     date: "2026-12-09",
@@ -90,7 +90,7 @@ const sampleDigests = [
       { label: "View AI drug discovery service", href: "/services/ai-drug-discovery" },
       { label: "View research intelligence service", href: "/services/research-intelligence" }
     ]
-  }
+  },
 {
     id: 178,
     date: "2026-12-08",
@@ -120,7 +120,7 @@ const sampleDigests = [
       { label: "View research intelligence service", href: "/services/research-intelligence" },
       { label: "View multiomics service", href: "/multiomics" }
     ]
-  }
+  },
 {
     id: 177,
     date: "2026-12-07",
