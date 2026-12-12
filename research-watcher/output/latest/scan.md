@@ -1,7 +1,7 @@
 # Brown Biotech research watcher — Monday scan
 
 **Axis:** aging–fibrosis–metabolism–single-cell/spatial–clinical translation
-**Generated:** 2026-11-19T21:05:58.578780+00:00
+**Generated:** 2026-12-12T21:04:48.110859+00:00
 
 ## Top hits
 ### 1. Single-cell RNA sequencing of CD45+ immune cells across primary tumor, sentinel tumor-draining lymph node, and axillary lymph node in treatment-naive triple-negative breast cancer
@@ -28,17 +28,17 @@
 - Query: multiplex imaging spatial
 - URL: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE328422
 
-### 3. The Role and Therapeutic Targeting of Diazepam Binding Inhibitor in Epilepsy and Glioma
+### 3. Integrated spatial analysis with atomic force microscopy and transcriptomics (SAM-T) to dissect biophysical properties of tumor ecosystems
 - Source: GEO
 - License: NCBI public repository
 - Modality: single-cell + spatial
 - Score: 9/10
 - Raw file availability: yes
-- Key metadata: {"accession": "GSE305509", "taxon": "Homo sapiens", "gds_type": "Expression profiling by high throughput sequencing", "sample_count": 15, "suppfile": "MTX, TSV", "pdat": "2026/11/08"}
-- Why it matters: Strong fit for immediate Brown Biotech intake: The Role and Therapeutic Targeting of Diazepam Binding Inhibitor in Epilepsy and Glioma is a single-cell + spatial hit with license clean (+2), raw or semi-raw files available (+2), single-cell + spatial pairing (+3).
+- Key metadata: {"accession": "GSE344730", "taxon": "Homo sapiens", "gds_type": "Other", "sample_count": 4, "suppfile": "CDF, JSON, MTX, PARQUET, PNG, TIFF, TSV", "pdat": "2026/11/21"}
+- Why it matters: Strong fit for immediate Brown Biotech intake: Integrated spatial analysis with atomic force microscopy and transcriptomics (SAM-T) to dissect biophysical properties of tumor ecosystems is a single-cell + spatial hit with license clean (+2), raw or semi-raw files available (+2), single-cell + spatial pairing (+3).
 - Next action: Ingest immediately and prepare a handoff brief.
 - Query: Visium HD
-- URL: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE305509
+- URL: https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE344730
 
 ## Query families
 
