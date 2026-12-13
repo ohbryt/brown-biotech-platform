@@ -19,6 +19,10 @@ export const metadata: Metadata = {
     "Research services for aging, metabolic disease, and biotech teams: target & indication briefs, RNA-seq reanalysis, and manuscript-ready statistics packages. Start with a 20-minute consultation.",
   alternates: {
     canonical: "/en",
+    languages: {
+      "ko-KR": "/",
+      en: "/en",
+    },
   },
   openGraph: {
     title: "Brown Biotech | Research Services · RNA-seq Analysis · Target Briefs",

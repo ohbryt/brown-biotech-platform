@@ -15,6 +15,10 @@ export const metadata: Metadata = {
     "노화·대사질환 연구팀과 바이오텍을 위한 연구 용역. 타깃·적응증 브리프(1주, 150만 원부터), RNA-seq 재분석 패키지(2~3주, 300만~500만 원), 논문·과제 통계 패키지(1~2주). 20분 상담으로 시작합니다.",
   alternates: {
     canonical: "/",
+    languages: {
+      "ko-KR": "/",
+      en: "/en",
+    },
   },
   openGraph: {
     title: "브라운바이오텍 | 연구 용역·RNA-seq 분석·타깃 브리프",
