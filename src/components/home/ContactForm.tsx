@@ -23,8 +23,14 @@ export default function ContactForm() {
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [interest, setInterest] = useState("");
+  const [isQaMode, setIsQaMode] = useState(false);
 
   useEffect(() => {
+    // ?qa=1 marks the submission as an automated site check so it can be
+    // distinguished from a genuine client inquiry downstream.
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("qa") === "1") setIsQaMode(true);
+
     const applyStored = () => {
       try {
         const stored = window.sessionStorage.getItem("bb:selectedService");
@@ -72,10 +78,11 @@ export default function ContactForm() {
       service_id: serviceId || "none",
       lane,
       has_attachment: hasAttachment,
+      is_qa_test: isQaMode,
     });
 
     const payload = {
-      source: "main-contact",
+      source: isQaMode ? "qa-test" : "main-contact",
       name,
       email,
       company,
@@ -162,8 +169,14 @@ export default function ContactForm() {
                 <div className="mx-auto mb-5 inline-flex h-16 w-16 items-center justify-center rounded-2xl bg-gradient-to-br from-primary to-cta">
                   <CheckCircle2 className="h-7 w-7 text-white" aria-hidden />
                 </div>
-                <h3 className="text-2xl font-bold text-text">상담 신청이 접수되었습니다</h3>
-                <p className="mt-3 text-text-muted">24시간 이내에 회신드리겠습니다.</p>
+                <h3 className="text-2xl font-bold text-text">
+                  {isQaMode ? "QA 테스트 제출이 접수되었습니다" : "상담 신청이 접수되었습니다"}
+                </h3>
+                <p className="mt-3 text-text-muted">
+                  {isQaMode
+                    ? "QA TEST 표시와 함께 기록되었습니다. 실제 문의가 아닙니다."
+                    : "24시간 이내에 회신드리겠습니다."}
+                </p>
                 <button
                   type="button"
                   onClick={() => setSubmitted(false)}
@@ -174,6 +187,14 @@ export default function ContactForm() {
               </div>
             ) : (
               <form onSubmit={handleSubmit} className="space-y-5 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm sm:p-8">
+                {isQaMode && (
+                  <div className="rounded-xl border border-amber-300/70 bg-amber-50 px-4 py-3">
+                    <p className="text-sm font-semibold text-amber-900">QA 테스트 모드</p>
+                    <p className="mt-1 text-xs leading-5 text-amber-800">
+                      이 제출은 자동 점검용이며, 실제 문의와 구분되도록 QA TEST 표시가 함께 기록됩니다.
+                    </p>
+                  </div>
+                )}
                 <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
                   <div>
                     <label htmlFor="contact-name" className="mb-2 block text-sm font-semibold text-text">
