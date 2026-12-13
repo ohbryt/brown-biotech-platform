@@ -170,12 +170,15 @@ export function normalizeInquiryInput(raw: unknown): NormalizedInquiryPayloadRes
 }
 
 export async function parseInquiryRequest(request: Request): Promise<NormalizedInquiryPayloadResult> {
+  const contentType = request.headers.get("content-type") || "";
+  const isMultipart = contentType.includes("multipart/form-data");
+
+  // Multipart bodies carry file payloads, so the JSON-text byte budget does not apply.
+  // Attachments are size-capped separately by the upload store.
   const contentLength = Number(request.headers.get("content-length") || "0");
-  if (Number.isFinite(contentLength) && contentLength > MAX_REQUEST_BYTES) {
+  if (!isMultipart && Number.isFinite(contentLength) && contentLength > MAX_REQUEST_BYTES) {
     return { ok: false, status: 413, error: "inquiry payload is too large." };
   }
-
-  const contentType = request.headers.get("content-type") || "";
 
   try {
     let rawPayload: unknown;

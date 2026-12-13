@@ -1,37 +1,40 @@
 import type { Metadata } from "next";
 import "./globals.css";
 
-const siteName = "Brown Biotech Inc.";
+const siteName = "브라운바이오텍 (Brown Biotech Inc.)";
 const siteDescription =
-  "Brown Biotech Inc. — paid research briefs, custom peptide CDMO, and biostatistics for biotech teams. Decision-ready, human-reviewed.";
+  "노화·대사질환 연구팀과 바이오텍을 위한 연구 용역. 타깃·적응증 브리프, RNA-seq 재분석, 논문·과제용 통계 패키지.";
 const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || "https://brownbio.tech";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: `${siteName} | Biotech Services & Research Support`,
+    default: "브라운바이오텍 | 연구 용역·RNA-seq 분석·타깃 브리프",
     template: `%s | ${siteName}`,
   },
   description: siteDescription,
   keywords: [
-    "drug discovery",
-    "AI",
-    "biotech",
-    "peptide design",
-    "peptide CDMO",
-    "small molecule",
-    "ADMET",
-    "computational chemistry",
-    "biotech consulting",
-    "research workflows",
-    "pilot studies",
-    "target analysis",
+    "연구 용역",
+    "RNA-seq 분석",
+    "타깃 브리프",
+    "적응증 브리프",
+    "논문 통계",
+    "논문용 figure",
+    "노화 연구",
+    "대사질환 연구",
+    "인크레틴",
+    "바이오텍 R&D",
     "biostatistics",
+    "target analysis",
     "paid research brief",
     "Korea biotech",
   ],
   alternates: {
     canonical: "/",
+    languages: {
+      "ko-KR": "/",
+      en: "/en",
+    },
   },
   robots: {
     index: true,
@@ -49,24 +52,24 @@ export const metadata: Metadata = {
   publisher: "Brown Biotech Inc.",
   category: "biotechnology",
   openGraph: {
-    title: `${siteName} | Biotech Services & Research Support`,
+    title: "브라운바이오텍 | 연구 용역·RNA-seq 분석·타깃 브리프",
     description: siteDescription,
     url: "/",
     siteName,
     type: "website",
-    locale: "en_US",
+    locale: "ko_KR",
     images: [
       {
         url: "/opengraph-image",
         width: 1200,
         height: 630,
-        alt: "Brown Biotech Inc. AI-assisted biotech support",
+        alt: "브라운바이오텍 연구 용역 — 타깃·적응증 브리프, RNA-seq 재분석, 통계 패키지",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteName} | Biotech Services & Research Support`,
+    title: "브라운바이오텍 | 연구 용역·RNA-seq 분석·타깃 브리프",
     description: siteDescription,
     images: ["/twitter-image"],
   },
@@ -114,7 +117,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className="font-heading antialiased">
+    <html lang="ko" className="font-heading antialiased">
       <body>
         <script
           type="application/ld+json"
