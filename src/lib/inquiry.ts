@@ -19,7 +19,15 @@ const ALLOWED_SOURCES: readonly IntakeFormPayload["source"][] = [
   "manual",
   "service-page",
   "main-contact",
+  "qa-test",
 ];
+
+/**
+ * Marker prefix applied to any intake flagged as a QA/test submission.
+ * Keeps automated site tests visually distinct from genuine client inquiries
+ * in Notion, Telegram, and Slack records.
+ */
+export const QA_TEST_MARKER = "[QA TEST — 자동 점검 제출, 실제 문의 아님]";
 
 const MAX_REQUEST_BYTES = 20_000;
 const MAX_NAME_LENGTH = 120;
@@ -122,6 +130,16 @@ function normalizeInquiryObject(raw: Record<string, unknown>): NormalizedInquiry
   const approvalReason = normalizeApprovalReason(raw.approvalReason, humanApprovalRequired);
   const source = normalizeSource(raw.source);
 
+  // A QA submission is tagged so downstream records (Notion / Telegram / Slack)
+  // can be filtered out of real client inquiries.
+  const isQaTest = source === "qa-test";
+  const subjectBase = subjectResult || "";
+  const subject = isQaTest
+    ? subjectBase
+      ? `${QA_TEST_MARKER} ${subjectBase}`
+      : QA_TEST_MARKER
+    : subjectBase;
+
   const payload: IntakeFormPayload = {
     name: nameResult,
     email: emailResult,
@@ -140,9 +158,9 @@ function normalizeInquiryObject(raw: Record<string, unknown>): NormalizedInquiry
     evidenceTypes: parseEvidenceTypes(raw.evidenceTypes),
     evidenceSummary: evidenceSummaryResult || undefined,
     evidenceLinks: evidenceLinksResult || undefined,
-    message: messageResult,
+    message: isQaTest ? `${QA_TEST_MARKER} ${messageResult}` : messageResult,
     source,
-    subject: subjectResult || undefined,
+    subject: subject || undefined,
   };
 
   const totalBytes = Buffer.byteLength(JSON.stringify(payload), "utf8");

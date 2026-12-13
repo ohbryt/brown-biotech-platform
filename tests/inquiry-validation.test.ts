@@ -108,3 +108,34 @@ test("buildBriefDraft emits a lane-specific decision brief", () => {
   assert.match(brief, /## Human approval/);
   assert.match(brief, /No/);
 });
+
+test("normalizeInquiryInput marks qa-test submissions so they are distinguishable from real inquiries", () => {
+  const result = normalizeInquiryInput({
+    name: "QA Bot",
+    email: "qa@example.com",
+    message: "Automated site check.",
+    source: "qa-test",
+  });
+
+  assert.equal(result.ok, true);
+  if (result.ok) {
+    assert.equal(result.payload.source, "qa-test");
+    assert.match(result.payload.message, /QA TEST/);
+    assert.match(result.payload.subject || "", /QA TEST/);
+  }
+});
+
+test("normalizeInquiryInput leaves normal submissions unmarked", () => {
+  const result = normalizeInquiryInput({
+    name: "Real PI",
+    email: "pi@example.com",
+    message: "We need RNA-seq reanalysis.",
+    source: "main-contact",
+  });
+
+  assert.equal(result.ok, true);
+  if (result.ok) {
+    assert.doesNotMatch(result.payload.message, /QA TEST/);
+    assert.doesNotMatch(result.payload.subject || "", /QA TEST/);
+  }
+});

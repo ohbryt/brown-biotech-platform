@@ -65,7 +65,9 @@ function getNotionProperties(payload: IntakeFormPayload, triage: ReturnType<type
     "Target Outcome": {
       rich_text: [{ type: "text", text: { content: toText(payload.outcome || payload.problem) } }],
     },
-    Source: { select: { name: toSelect(payload.source || "website", "website") } },
+    // "qa-test" is not a Notion select option — keep it under "website" and let
+    // the QA marker in the subject / message carry the distinction.
+    Source: { select: { name: payload.source === "qa-test" ? "website" : toSelect(payload.source || "website", "website") } },
     Message: { rich_text: [{ type: "text", text: { content: toText(payload.message) } }] },
   };
 }
@@ -103,6 +105,10 @@ async function maybeSendToTelegram(payload: IntakeFormPayload, triage: ReturnTyp
     "",
     toText(payload.message).slice(0, 900),
   ].filter(Boolean) as string[];
+
+  if (payload.source === "qa-test") {
+    lines.unshift("⚠️ QA TEST — 실제 문의 아님");
+  }
 
   const params = new URLSearchParams();
   params.set("chat_id", TELEGRAM_CHAT_ID);

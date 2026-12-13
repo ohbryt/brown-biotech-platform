@@ -40,7 +40,15 @@ export const STATUS_FLOW = [
   "Delivered",
 ] as const;
 
-export type IntakeSource = "website" | "telegram" | "email" | "referral" | "manual" | "service-page" | "main-contact";
+export type IntakeSource =
+  | "website"
+  | "telegram"
+  | "email"
+  | "referral"
+  | "manual"
+  | "service-page"
+  | "main-contact"
+  | "qa-test";
 
 export const ROUTING_LAYERS = [
   {
