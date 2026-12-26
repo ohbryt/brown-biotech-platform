@@ -61,7 +61,7 @@ const sampleDigests = [
       { label: "View multiomics service", href: "/multiomics" },
       { label: "View research intelligence service", href: "/services/research-intelligence" }
     ]
-  }
+  },
 
 
 {
@@ -91,7 +91,7 @@ const sampleDigests = [
       { label: "View multiomics service", href: "/multiomics" },
       { label: "View research intelligence service", href: "/services/research-intelligence" }
     ]
-  }
+  },
 
 
 {
@@ -122,7 +122,7 @@ const sampleDigests = [
       { label: "View multiomics service", href: "/multiomics" },
       { label: "View research intelligence service", href: "/services/research-intelligence" }
     ]
-  }
+  },
 
 
 {
